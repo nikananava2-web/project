@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){if(localStorage.getItem('audiophile_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
+  <title>Your Cart | Audiophile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="hamburger-btn" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="index.html" class="logo">audiophile</a>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="category.html?cat=headphones">Headphones</a></li>
+          <li><a href="category.html?cat=speakers">Speakers</a></li>
+          <li><a href="category.html?cat=earphones">Earphones</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-btn" aria-label="Search products">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+        </button>
+        <button class="theme-toggle-btn" aria-label="Switch to dark mode">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="cart-btn" aria-label="Open cart">
+          <svg viewBox="0 0 23 20"><path d="M22.244 5.21a.96.96 0 0 0-.763-.373H5.901l-.4-2.246A.96.96 0 0 0 4.561 1.8H1a.96.96 0 1 0 0 1.92h2.74l2.43 13.61a.96.96 0 0 0 .945.79h11.99a.96.96 0 1 0 0-1.92H7.99l-.25-1.4h11.41a.96.96 0 0 0 .94-.77l2.31-7.07a.96.96 0 0 0-.156-.75z"/></svg>
+          <span class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+    <div class="nav-overlay"></div>
+    <nav class="mobile-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="category.html?cat=headphones">Headphones</a></li>
+        <li><a href="category.html?cat=speakers">Speakers</a></li>
+        <li><a href="category.html?cat=earphones">Earphones</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="search-panel">
+      <div class="container">
+        <div class="search-inner">
+          <input type="search" class="search-input" placeholder="Search products…" autocomplete="off" aria-label="Search products">
+          <ul class="search-results"></ul>
+        </div>
+      </div>
+    </div>
+    <div class="cart-drawer">
+      <div class="cart-drawer-header">
+        <h3 class="cart-drawer-count">Cart (0)</h3>
+        <button type="button" class="cart-clear-btn">Remove all</button>
+      </div>
+      <p class="cart-empty">Your cart is empty.</p>
+      <div class="cart-items hidden"></div>
+      <div class="cart-total-row">
+        <span>Total</span>
+        <span class="total-amount">$ 0</span>
+      </div>
+      <a href="cart.html" class="btn btn-primary btn-block">View Cart</a>
+    </div>
+  </header>
+
+  <section style="padding-block: 4rem; background: #2a2a2a; position: relative; overflow: hidden;">
+
+    <!-- Decorative blurred background — populated by cart.js -->
+    <div class="cart-bg-blur" aria-hidden="true"></div>
+
+    <div class="container" style="max-width: 740px; position: relative; z-index: 1;">
+
+      <!-- Empty state -->
+      <div id="full-cart-empty" class="text-center" style="padding: 3rem 0; display:none;">
+        <p style="margin-bottom: 1.5rem;">Your cart is empty.</p>
+        <a href="index.html" class="btn btn-primary">Continue Shopping</a>
+      </div>
+
+      <!-- Cart items -->
+      <div id="cart-main" style="display:none;">
+        <h1 style="margin-bottom: 2rem;">Your Cart</h1>
+        <div id="full-cart-list" style="display:flex; flex-direction:column; gap:1.5rem;"></div>
+        <div class="cart-total-row" style="margin-top:2rem; border-top:1px solid #eee; padding-top:1.5rem; font-size:1.05rem;">
+          <span>Total</span>
+          <span class="total-amount" id="full-cart-total">$ 0</span>
+        </div>
+        <button type="button" class="btn btn-outline" id="full-clear-btn" style="margin-top:1rem;">Remove All Items</button>
+      </div>
+
+      <!-- Checkout form -->
+      <div id="checkout-section" class="checkout-section" style="display:none;">
+        <h2 style="margin-bottom:0.5rem;">Checkout</h2>
+
+        <form id="checkout-form" novalidate>
+          <span class="checkout-section-label">Shipping Info</span>
+          <div class="checkout-grid">
+            <div class="form-group">
+              <label for="co-name">Name</label>
+              <input type="text" id="co-name" placeholder="Alexei Ward">
+              <span class="error-message"></span>
+            </div>
+            <div class="form-group">
+              <label for="co-email">Email Address</label>
+              <input type="email" id="co-email" placeholder="alexei@mail.com">
+              <span class="error-message"></span>
+            </div>
+            <div class="form-group">
+              <label for="co-phone">Phone Number</label>
+              <input type="tel" id="co-phone" placeholder="+1 202-555-0136">
+              <span class="error-message"></span>
+            </div>
+            <div class="form-group checkout-full">
+              <label for="co-address">Address</label>
+              <input type="text" id="co-address" placeholder="1137 Williams Avenue">
+              <span class="error-message"></span>
+            </div>
+            <div class="form-group">
+              <label for="co-city">City</label>
+              <input type="text" id="co-city" placeholder="New York">
+              <span class="error-message"></span>
+            </div>
+            <div class="form-group">
+              <label for="co-zip">ZIP Code</label>
+              <input type="text" id="co-zip" placeholder="10001">
+              <span class="error-message"></span>
+            </div>
+            <div class="form-group">
+              <label for="co-country">Country</label>
+              <input type="text" id="co-country" placeholder="United States">
+              <span class="error-message"></span>
+            </div>
+          </div>
+
+          <span class="checkout-section-label">Payment Details</span>
+          <div class="payment-radio-group">
+            <label class="payment-radio">
+              <input type="radio" name="payment" value="apple-pay" checked>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              Apple Pay
+            </label>
+            <label class="payment-radio">
+              <input type="radio" name="payment" value="google-pay">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+              Google Pay
+            </label>
+            <label class="payment-radio">
+              <input type="radio" name="payment" value="cash">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20M6 6V4M18 6V4"/><circle cx="12" cy="13" r="2"/></svg>
+              Cash on Delivery
+            </label>
+          </div>
+
+          <div id="digital-wallet-info">
+            <div class="cash-delivery-info">
+              <svg viewBox="0 0 48 48" width="48" height="48" fill="none">
+                <rect x="4" y="8" width="40" height="32" rx="4" stroke="#c9a96e" stroke-width="2"/>
+                <path d="M4 16h40" stroke="#c9a96e" stroke-width="2"/>
+                <rect x="8" y="22" width="10" height="6" rx="1" fill="#c9a96e" opacity="0.5"/>
+                <circle cx="36" cy="25" r="4" stroke="#c9a96e" stroke-width="2"/>
+              </svg>
+              <p>You'll complete payment securely via your digital wallet. No card details are stored on our servers.</p>
+            </div>
+          </div>
+
+          <div id="cash-info" class="hidden">
+            <div class="cash-delivery-info">
+              <svg viewBox="0 0 48 48" width="48" height="48" fill="none">
+                <rect x="4" y="10" width="40" height="28" rx="2" stroke="#c9a96e" stroke-width="2"/>
+                <path d="M4 18h40M16 10v28" stroke="#c9a96e" stroke-width="2"/>
+                <circle cx="30" cy="24" r="5" stroke="#c9a96e" stroke-width="2"/>
+              </svg>
+              <p>The 'Cash on Delivery' option enables you to pay in cash when our delivery courier arrives at your residence. Just make sure your address is correct so that your order will not be cancelled.</p>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top:2rem;">Place Order</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Order confirmation modal -->
+  <div class="order-modal-overlay" id="order-modal" aria-hidden="true">
+    <div class="order-modal">
+      <div class="order-modal-check">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h2>Thank you<br>for your order!</h2>
+      <p>You will receive an email confirmation shortly.</p>
+      <div class="order-number-badge" id="order-modal-number"></div>
+      <div class="order-items-box">
+        <ul class="order-items-list" id="order-modal-items"></ul>
+        <div class="order-grand-total">
+          <span class="order-grand-total-label">Grand Total</span>
+          <span class="order-grand-total-amount" id="order-modal-total"></span>
+        </div>
+      </div>
+      <a href="index.html" class="btn btn-primary btn-block">Back to Home</a>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="index.html" class="footer-logo">audiophile</a>
+        <nav class="footer-nav">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="category.html?cat=headphones">Headphones</a></li>
+            <li><a href="category.html?cat=speakers">Speakers</a></li>
+            <li><a href="category.html?cat=earphones">Earphones</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <div>
+          <p>Audiophile is an all in one stop to fulfill your audio needs.</p>
+          <p class="copyright">Copyright 2026. All Rights Reserved</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>
